@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>石山寺駅 パタパタ発車標</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="eyebrow">KEIHAN ISHIYAMA-SAKAMOTO LINE</div><h1>石山寺駅 発車案内</h1><div id="clock">--:--:--</div></header>
+<main>
+<div class="board-shell"><section class="sign">
+<div class="top-message"><span class="green">行先案内</span><span class="small-green">（びわ湖浜大津・坂本比叡山口方面）</span></div>
+<div class="rows"><div class="departure-row">
+<div class="dep-label"><strong>先発</strong><small>DEP.1ST</small></div><div class="track"><small>のりば</small><b id="track1">—</b></div>
+<div class="type flap" id="type1">普通</div><div class="destination flap" id="dest1">坂本比叡山口</div><div class="time flap" id="time1">--:--</div></div>
+<div class="departure-row"><div class="dep-label"><strong>次発</strong><small>DEP.2ND</small></div><div class="track"><small>のりば</small><b id="track2">—</b></div>
+<div class="type flap" id="type2">普通</div><div class="destination flap" id="dest2">坂本比叡山口</div><div class="time flap" id="time2">--:--</div></div></div>
+<div class="footer-message">石山坂本線　坂本比叡山口方面　｜　発車時刻は参考表示です</div></section></div>
+<div class="status"><span id="scheduleBadge">平日ダイヤ</span><span id="nextInfo">時刻データから先発・次発を表示</span></div>
+<section class="settings">
+<div class="control-row"><label>ダイヤ表示<select id="dayMode"><option value="auto">自動（カレンダー設定）</option><option value="weekday">平日</option><option value="schoolbreak">学休期</option><option value="holiday">土休日</option></select></label>
+<label>フォント<select id="fontSelect"><option value="keihan">旧式発車標風（角ゴ）</option><option value="gothic">太ゴシック</option><option value="condensed">幅狭ゴシック</option><option value="system">端末標準</option></select></label>
+<button id="adminToggle" class="dark">管理設定</button><button id="testToggle" class="dark">時刻テスト</button></div>
+<div id="testPanel" hidden class="control-row"><label>仮想時刻<input type="time" id="testTime"></label><button id="applyTest">反映</button><button id="plusMin">+1分</button><button id="realTime">実時刻に戻す</button></div>
+<section id="admin" hidden><h2>管理設定</h2><p class="warning">設定・カレンダーはこの端末のブラウザーに保存されます。GitHub Pagesだけでは全利用者共通の管理データ同期はできません。</p>
+<div class="control-row"><label>日付<input type="date" id="calendarDate"></label><label>適用ダイヤ<select id="calendarType"><option value="weekday">平日</option><option value="schoolbreak">学休期</option><option value="holiday">土休日</option></select></label><button id="saveCalendar">日付に設定</button></div>
+<div id="calendarList"></div><button id="clearCalendar" class="dark">カレンダー設定を全削除</button>
+<hr><h3>設定データのバックアップ</h3><button id="exportSettings">設定を書き出す</button><label class="importLabel">設定を読み込む<input id="importSettings" type="file" accept="application/json"></label>
+<hr><h3>時刻データ</h3><p>PDFから読み取った時刻を登録済み。黒塗り便は学休期ダイヤから除外しています。</p><p>表示は「近」表記の列車を近江神宮前行き、それ以外を坂本比叡山口行きとして読み取った資料ベースです。番線は資料に記載がないため未設定。</p></section>
+</section></main><footer>Timetable reconstructed from uploaded station timetables · Not for operational use</footer><script src="app.js"></script></body></html>
